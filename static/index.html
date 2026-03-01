@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智機系招生諮詢 Agent</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── 頁面標題列 ───────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="robot-icon">🤖</span>
+        <div>
+          <h1>智慧機器人工程系</h1>
+          <p>國立雲林科技大學 ‧ 招生諮詢代理人</p>
+        </div>
+      </div>
+      <!-- 統計按鈕 -->
+      <button id="statsBtn" class="stats-btn" title="查看對話統計">📊 統計</button>
+    </div>
+  </header>
+
+  <!-- ── 聊天主視窗 ──────────────────────────────────────── -->
+  <main class="chat-wrapper">
+    <div id="chatBox" class="chat-box">
+
+      <!-- 歡迎訊息（Agent 自我介紹） -->
+      <div class="message agent">
+        <div class="avatar">🤖</div>
+        <div class="bubble">
+          <p>你好！我是智慧機器人工程系的招生諮詢代理人。</p>
+          <p>你可以問我關於：</p>
+          <ul>
+            <li>📚 系所課程與特色</li>
+            <li>📝 招生方式與管道</li>
+            <li>🎤 面試與備審準備</li>
+            <li>💼 畢業出路與升學</li>
+            <li>😰 課程難度與學習建議</li>
+          </ul>
+          <p>請輸入你的問題開始對話！</p>
+        </div>
+      </div>
+
+    </div><!-- /chat-box -->
+  </main>
+
+  <!-- ── 輸入區域 ────────────────────────────────────────── -->
+  <footer class="input-area">
+    <div class="input-inner">
+      <textarea
+        id="userInput"
+        class="input-box"
+        placeholder="輸入你的問題，例如：智機系大一要上哪些課？"
+        rows="1"
+      ></textarea>
+      <button id="sendBtn" class="send-btn">
+        <span id="sendIcon">➤</span>
+      </button>
+    </div>
+    <p class="input-hint">按 Enter 送出 ‧ Shift+Enter 換行</p>
+  </footer>
+
+  <!-- ── 統計 Modal ─────────────────────────────────────── -->
+  <div id="statsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>📊 對話統計報告</h2>
+        <button id="closeStats" class="close-btn">✕</button>
+      </div>
+      <div id="statsBody" class="modal-body">
+        <p class="loading-text">載入中...</p>
+      </div>
+    </div>
+  </div>
+  <div id="modalOverlay" class="modal-overlay hidden"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,465 @@
+/* ============================================================
+   style.css — Web Chat UI 樣式
+   設計風格：乾淨專業，搭配科技藍配色
+   ============================================================ */
+
+/* ── CSS 變數（主題色） ──────────────────────────────────── */
+:root {
+  --primary:    #1a73e8;  /* 主色：科技藍 */
+  --primary-dk: #1557b0;  /* 深藍（hover 用） */
+  --agent-bg:   #f0f4ff;  /* Agent 訊息泡泡背景 */
+  --user-bg:    #1a73e8;  /* 使用者訊息泡泡背景 */
+  --user-text:  #ffffff;
+  --border:     #dde3f0;
+  --shadow:     0 2px 12px rgba(0,0,0,0.08);
+  --radius:     16px;
+  --header-h:   64px;
+  --input-h:    80px;
+}
+
+/* ── 基礎重置 ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: "Segoe UI", "微軟正黑體", "Microsoft JhengHei", sans-serif;
+  background: #f5f7fb;
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── 頁頭 ─────────────────────────────────────────────────── */
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--header-h);
+  background: linear-gradient(135deg, #1a73e8 0%, #0d47a1 100%);
+  color: white;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.header-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.robot-icon {
+  font-size: 28px;
+  line-height: 1;
+}
+
+.header-title h1 {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.header-title p {
+  font-size: 12px;
+  opacity: 0.85;
+  margin-top: 1px;
+}
+
+/* 統計按鈕 */
+.stats-btn {
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  color: white;
+  padding: 7px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.stats-btn:hover {
+  background: rgba(255,255,255,0.35);
+}
+
+/* ── 聊天視窗 ─────────────────────────────────────────────── */
+.chat-wrapper {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: calc(var(--header-h) + 16px) 16px calc(var(--input-h) + 32px);
+  min-height: 100vh;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── 訊息氣泡 ─────────────────────────────────────────────── */
+.message {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  max-width: 85%;
+  animation: fadeIn 0.25s ease;
+}
+
+/* Agent 訊息靠左 */
+.message.agent {
+  align-self: flex-start;
+}
+
+/* 使用者訊息靠右 */
+.message.user {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+/* 頭像 */
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  background: #e8eeff;
+  box-shadow: var(--shadow);
+}
+
+.message.user .avatar {
+  background: #c8dcff;
+}
+
+/* 泡泡本體 */
+.bubble {
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  box-shadow: var(--shadow);
+  word-break: break-word;
+  max-width: calc(100% - 46px);
+}
+
+.message.agent .bubble {
+  background: white;
+  border-top-left-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.message.user .bubble {
+  background: var(--user-bg);
+  color: var(--user-text);
+  border-top-right-radius: 4px;
+}
+
+/* 泡泡內的元素 */
+.bubble p + p { margin-top: 8px; }
+
+.bubble ul {
+  padding-left: 20px;
+  margin-top: 6px;
+}
+
+.bubble ul li {
+  margin-bottom: 3px;
+}
+
+/* 回答的 markdown 換行處理 */
+.bubble .answer-text {
+  white-space: pre-wrap;
+}
+
+/* FAQ 引用 / 意圖標籤（小字提示） */
+.meta-info {
+  font-size: 11px;
+  color: #888;
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.meta-tag {
+  background: #f0f4ff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 8px;
+  color: var(--primary);
+  font-size: 11px;
+}
+
+/* ── Loading 動畫 ─────────────────────────────────────────── */
+.loading-bubble {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 18px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-top-left-radius: 4px;
+  color: #888;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+}
+
+/* 三個跳動的點 */
+.dot-flashing {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.dot-flashing span {
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  animation: dotBounce 1.2s ease infinite;
+}
+
+.dot-flashing span:nth-child(2) { animation-delay: 0.2s; }
+.dot-flashing span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+  40%           { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ── 輸入區域 ─────────────────────────────────────────────── */
+.input-area {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  background: white;
+  border-top: 1px solid var(--border);
+  padding: 10px 16px 8px;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+  z-index: 100;
+}
+
+.input-inner {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.input-box {
+  flex: 1;
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  padding: 10px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  outline: none;
+  transition: border-color 0.2s;
+  line-height: 1.5;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.input-box:focus {
+  border-color: var(--primary);
+}
+
+.send-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--primary);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.send-btn:hover  { background: var(--primary-dk); }
+.send-btn:active { transform: scale(0.93); }
+.send-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.input-hint {
+  max-width: 860px;
+  margin: 4px auto 0;
+  font-size: 11px;
+  color: #aaa;
+  text-align: center;
+}
+
+/* ── Modal（統計視窗）────────────────────────────────────── */
+.modal {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(90vw, 560px);
+  max-height: 80vh;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal.hidden { display: none; }
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 199;
+}
+
+.modal-overlay.hidden { display: none; }
+
+.modal-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.modal-header h2 {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  color: #888;
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.close-btn:hover { background: #f0f0f0; }
+
+.modal-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+}
+
+/* 統計區塊 */
+.stat-section {
+  margin-bottom: 20px;
+}
+
+.stat-section h3 {
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--border);
+}
+
+.stat-today {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.stat-today span {
+  font-size: 14px;
+  font-weight: 400;
+  color: #888;
+  margin-left: 4px;
+}
+
+/* 橫條圖 */
+.bar-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bar-label {
+  width: 120px;
+  font-size: 13px;
+  color: #555;
+  flex-shrink: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bar-track {
+  flex: 1;
+  height: 8px;
+  background: #eee;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), #64b5f6);
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.bar-count {
+  font-size: 12px;
+  color: #888;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.loading-text {
+  color: #aaa;
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ── 動畫 ─────────────────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── 手機版響應式 ─────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .header-title h1 { font-size: 15px; }
+  .message { max-width: 95%; }
+}

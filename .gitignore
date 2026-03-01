@@ -1,0 +1,14 @@
+# Claude Code 本地設定
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.env
+venv/
+env/
+
+# 系統檔
+.DS_Store
+Thumbs.db

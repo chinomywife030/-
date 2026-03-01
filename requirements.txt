@@ -1,0 +1,17 @@
+# 招生代理人系統依賴套件
+# 安裝方式：pip install -r requirements.txt
+
+# MySQL 資料庫連線
+mysql-connector-python>=8.0
+
+# 本地 LLM（需先安裝並啟動 Ollama：https://ollama.com）
+ollama>=0.1
+
+# FastAPI 後端框架
+fastapi>=0.111
+
+# ASGI 伺服器（用於啟動 FastAPI）
+uvicorn[standard]>=0.29
+
+# 靜態檔案服務（FastAPI 掛載 static/）
+aiofiles>=23.0
